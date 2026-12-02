@@ -249,20 +249,6 @@ section.tn-pane.on::after {
 .tn-face[data-st='failed'] { color: var(--bad); }
 .tn-face[data-st='done'] { color: var(--ok); }
 
-/* Glyph and emoji tab icons (.tn-face.g) at the size of the SVG icons beside them: the same
-   0.96em box, and the glyph scaled to 65%. The SVG icons draw about 11px of ink in their box, and
-   a glyph fills its box, so 65% gives the same ink. Tern gives each glyph its own inline font-size
-   (an emoji gets a smaller one), so a scale keeps that fit, where a fixed font-size does not.
-   The glyph ink sits 1px below the center of the SVG ink, so the glyph moves up 1px. */
-#tabbar .tt .tn-face.g {
-	width: 0.96em;
-	height: 0.96em;
-}
-
-#tabbar .tt .tn-face.g > span {
-	transform: translateY(-1px) scale(0.65);
-}
-
 /* Mono UI font (after herdr-omarchy) in Tern's chrome: the tab names and the composer in every mode.
    The chat prose keeps the sans face for long reading. JetBrainsMono Nerd Font is installed on this Mac.
    Only the names, not all of #tabbar: in the Mono font, the glyph tab icons were too small. */
