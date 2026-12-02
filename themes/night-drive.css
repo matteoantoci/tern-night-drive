@@ -8,6 +8,9 @@
 	--tv-cur-ink: #1c1629;
 	--card: #251e35;
 	--code-bg: #181225;
+	/* The popover face (the composer, menus, popovers). Tern fills this internal channel from the base
+	   theme (titanium), so without it the composer is titanium's gray #282b34, not night purple. */
+	--tn-pop: var(--card);
 	--ink: #ece6f5;
 	--t1: #ece6f5;
 	/* The text ladder: even lightness steps (L* 92, 79, 66, 54), so each level reads as its own.
@@ -242,6 +245,12 @@ section.tn-pane.on::after {
    Tern keeps its own frame with the colored mode stripe, so the mode stays visible. */
 [data-role='omp.editor'] {
 	box-shadow: inset 0 0 0 1px rgb(from var(--ink) r g b / 10%);
+}
+
+/* The composer's expand button: Tern gives it a fixed gray glass with no token,
+   so it takes the card color here, as the composer does. */
+.sf-expand {
+	background: rgb(from var(--card) r g b / 60%);
 }
 
 /* Tab program icons by state (Tern's own .tn-face), so pink on the tabs means only "focused". */
