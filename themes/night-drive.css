@@ -250,15 +250,16 @@ section.tn-pane.on::after {
 .tn-face[data-st='done'] { color: var(--ok); }
 
 /* Mono UI font (after herdr-omarchy) for names, paths and commands in Tern's chrome: the tab names,
-   the command palette, the Files pane, the tool-call heads and the composer in every mode. The chat
-   prose and the agents panel keep the sans face for long reading. JetBrainsMono Nerd Font is
-   installed on this Mac. Only the text parts, not the icons: in the Mono font, the glyph tab icons
-   were too small. So the rule sets the tab names, not all of #tabbar, and the text parts of the
-   palette, the Files pane and the tool heads, not their roots. */
+   the command palette, the Files pane, the tool-call heads, the widget bar (the status line) and the
+   composer in every mode. The chat prose and the agents panel keep the sans face for long reading.
+   JetBrainsMono Nerd Font is installed on this Mac. Only the text parts, not the icons: in the Mono
+   font, the glyph tab icons were too small. So the rule sets the tab names, not all of #tabbar, and
+   the text parts of the palette, the Files pane, the tool heads and the widgets, not their roots. */
 #tabbar :is(.nm, .sub),
 .tn-cmdk :is(.ck-top, .ck-label, .ck-sub, .ck-hint, .ck-group, .ck-foot, .kbd, .kit-tab),
 nav.ft :is(.lbl, .ft-title, .ft-foot .br),
 .sf-tool-head :is(.sf-tool-title, .sf-tool-target, .sf-tool-meta),
+#widgetbar .wg *:not(.wg-ico):not(.wg-status-ico):not(.ico),
 [data-role^='omp.editor'],
 [data-role^='omp.editor'] *:not(.ico):not(.icon):not(.sf-icon):not(.sf-t-icon) {
 	font-family: 'JetBrainsMono Nerd Font Mono', 'JetBrainsMono NFM', ui-monospace, monospace;
