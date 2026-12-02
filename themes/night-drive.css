@@ -13,18 +13,20 @@
 	--tn-pop: var(--card);
 	--ink: var(--t1);
 	--t1: #ece6f5;
-	/* The text ladder: even lightness steps (L* 92, 79, 66, 54), so each level reads as its own.
-	   --t4 is the lowest: at least 4.5:1 (WCAG AA) on --page and --tv-bg, so dim text stays readable. */
+	/* The text ladder: lightness steps of L* 92, 79, 66 and 57, so each level reads as its own.
+	   --t4 is the lowest: at least 4.5:1 (WCAG AA) on --page, --tv-bg, --code-bg and --card
+	   (menus and popovers), so dim text stays readable. */
 	--t2: #c9c0d8;
 	--t3: #a69cb8;
-	--t4: #867d9b;
+	--t4: #8d84a2;
 	--accent: #ff5cc8;
 	/* --a1 and --a2 make Tern's --grad: the border of primary buttons and the 1px line on top of
 	   the focused pane. Pink to cyan, the same focus gradient as the active tab line. */
 	--a1: var(--accent);
 	--a2: var(--live);
-	/* Pink is for focus and input only: the focused pane frame, the cursor, the selection
-	   and the focused agent row. Accent text and fills elsewhere use the neutral ramp. */
+	/* Pink is for focus and input only: the focused pane frame, the cursor, the selection, the
+	   active tab tint, the selected row and the focused agent row. Accent text and fills elsewhere
+	   use the neutral ramp. */
 	--accent-ink: var(--t1);
 	--accent-fill: #4a3f63;
 	--ok: #72f1b8;
@@ -57,9 +59,10 @@
 	--tk-function: #36f9f6;
 	--tk-type: #ff7edb;
 	--tk-number: #f97e72;
-	--tk-comment: #9289aa;
-	--tk-operator: #857b9c;
-	--tk-punct: #857b9c;
+	/* Comments one step above operators and punctuation (L* 62 and 57), so the two dim tiers differ. */
+	--tk-comment: #9a91b2;
+	--tk-operator: var(--t4);
+	--tk-punct: var(--t4);
 	/* Chat headings in white: size and weight mark them, and pink stays for focus and input. */
 	--omp-mdHeading: var(--t1);
 	--omp-mdLink: var(--link);
@@ -107,9 +110,10 @@
 	--tv-sel: rgb(from var(--accent) r g b / 12%);
 	--tv-sel-a: rgb(from var(--accent) r g b / 12%);
 	--tv-sel-b: rgb(from var(--accent) r g b / 12%);
-	/* Focus fills: a pink-to-cyan tint on the active tab (the colors of the focus frame) and a pink
-	   tint on the file tree's cursor row. A tinted dark fill is darker than a gray one, so labels
-	   and state icons on it get more contrast, not less. A light variant can set the fills alone. */
+	/* Focus fills: a pink-to-cyan tint on the active tab (the colors of the focus frame), and a pink
+	   tint on the selected row of the file tree and of lists and tables in a pane. Popovers and the
+	   command palette set --row-cur again, so their rows keep Tern's gray. A tinted dark fill is
+	   darker than a gray one, so labels and state icons on it get more contrast, not less. */
 	--tab-fill-a: rgb(from var(--accent) r g b / 14%);
 	--tab-fill-b: rgb(from var(--live) r g b / 14%);
 	--row-cur: rgb(from var(--accent) r g b / 16%);

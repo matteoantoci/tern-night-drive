@@ -31,8 +31,8 @@ Each color has one job. A color that means "focus" never means "data".
 
 | | Color | Hex | Job |
 |:-:|---|---|---|
-| ![](https://placehold.co/18x18/ff5cc8/ff5cc8.png) | **Hot pink** | `#ff5cc8` | Focus and input: the pane frame, the cursor, the selection, the composer |
-| ![](https://placehold.co/18x18/36f9f6/36f9f6.png) | **Neon cyan** | `#36f9f6` | Live state: a working tab, the second half of the focus frame |
+| ![](https://placehold.co/18x18/ff5cc8/ff5cc8.png) | **Hot pink** | `#ff5cc8` | Focus and input: the pane frame, the cursor, the selection, the composer, the active tab tint, the selected row |
+| ![](https://placehold.co/18x18/36f9f6/36f9f6.png) | **Neon cyan** | `#36f9f6` | Live state: a working tab. Also the second color of the focus marker: the frame, the tab line, the tab tint |
 | ![](https://placehold.co/18x18/6e8bff/6e8bff.png) | **Electric blue** | `#6e8bff` | omp data and highlights: charts, bullets, the model chip, working agents |
 | ![](https://placehold.co/18x18/ece6f5/ece6f5.png) | **Lavender white** | `#ece6f5` | Text and chat headings |
 | ![](https://placehold.co/18x18/72f1b8/72f1b8.png) | **Mint** | `#72f1b8` | Success |
@@ -41,7 +41,7 @@ Each color has one job. A color that means "focus" never means "data".
 | ![](https://placehold.co/18x18/140f1f/140f1f.png) | **Night** | `#140f1f` | The page behind the tiles |
 | ![](https://placehold.co/18x18/1c1629/1c1629.png) | **Dusk** | `#1c1629` | Terminal and pane background |
 
-Text uses 4 levels of lavender gray, from `#ece6f5` to `#867d9b`, in even lightness steps. Each level has at least 4.5:1 contrast (WCAG AA) on the page and the terminal background, so dim text stays readable at small sizes.
+Text uses 4 levels of lavender gray, from `#ece6f5` to `#8d84a2`. Each level has at least 4.5:1 contrast (WCAG AA) on the page, the terminal, code blocks and menus, so dim text stays readable at small sizes. Syntax operators and punctuation use the lowest level.
 
 ## 🚀 Install
 
@@ -79,7 +79,7 @@ tern ctl theme night-drive
 **🎨 Color**
 
 - Pink means focus or input. Nothing else.
-- Cyan means live. Blue means data.
+- Cyan means live. It is also the second color of the focus marker: the frame, the tab line and the tab tint. Blue means data.
 - Text and headings are white. Size and weight mark a heading.
 - State colors (mint, yellow, red) are only for state.
 
