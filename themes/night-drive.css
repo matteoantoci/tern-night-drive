@@ -107,6 +107,12 @@
 	--tv-sel: rgb(from var(--accent) r g b / 12%);
 	--tv-sel-a: rgb(from var(--accent) r g b / 12%);
 	--tv-sel-b: rgb(from var(--accent) r g b / 12%);
+	/* Focus fills: a pink-to-cyan tint on the active tab (the colors of the focus frame) and a pink
+	   tint on the file tree's cursor row. A tinted dark fill is darker than a gray one, so labels
+	   and state icons on it get more contrast, not less. A light variant can set the fills alone. */
+	--tab-fill-a: rgb(from var(--accent) r g b / 14%);
+	--tab-fill-b: rgb(from var(--live) r g b / 14%);
+	--row-cur: rgb(from var(--accent) r g b / 16%);
 	/* Scrim behind the command palette and every other modal (after Omarchy's popups), and a flat
 	   modal background: Tern's default adds a pink glow from --accent. */
 	--modal-dim: rgb(from var(--page) r g b / 50%);
@@ -149,7 +155,7 @@
 }
 
 /* Flat tab cells (after herdr-omarchy): full-height cells of one width, no gap,
-   a 1px divider on each side, and the active tab marked by an 18% fill, not by a line. */
+   a 1px divider on each side, and the active tab marked by a tinted fill, not by a line. */
 .tb-tabs {
 	gap: 0;
 	box-shadow: inset 1px 0 0 rgb(from var(--ink) r g b / 10%);
@@ -185,12 +191,12 @@
 	flex: 1 1 auto;
 }
 
-/* Active tab: the 18% fill, plus the focus gradient as a 2px line on top. */
+/* Active tab: the tinted fill, plus the focus gradient as a 2px line on top. */
 #tabbar [role='tab'][aria-selected='true'] {
 	background-color: transparent;
 	background-image:
 		linear-gradient(90deg, var(--accent), var(--live)),
-		linear-gradient(rgb(from var(--ink) r g b / 18%), rgb(from var(--ink) r g b / 18%));
+		linear-gradient(90deg, var(--tab-fill-a), var(--tab-fill-b));
 	background-size: 100% 2px, 100% 100%;
 	background-position: 0 0, 0 0;
 	background-repeat: no-repeat;

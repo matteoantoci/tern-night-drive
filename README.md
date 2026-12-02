@@ -21,7 +21,7 @@ Neon shows only where your focus is. Tiles are square, tabs are flat, and the re
 
 - 🎯 **Neon on focus.** The focused pane gets a 2 px frame: pink on the top and left edges, cyan on the right and bottom. The active tab gets the same pink-to-cyan line. Everything else stays quiet.
 - 🟪 **Square everything.** Every corner is square, after [Omarchy](https://github.com/omacom/omarchy): tiles, buttons, badges, dots, radios and avatars. Only turning spinners stay round.
-- 📑 **Flat tab cells.** Tabs are 240 px cells with 1 px dividers, in a mono font. Hover is an 8 % fill, the active tab an 18 % fill, a pressed tab 22 %.
+- 📑 **Flat tab cells.** Tabs are 240 px cells with 1 px dividers, in a mono font. Hover is an 8 % fill, a pressed tab 22 %. The active tab gets a 14 % pink-to-cyan tint, the colors of the focus frame.
 - 🌈 **Neon palette.** Hot pink, neon cyan and electric blue on night purple, tuned for contrast on every surface.
 - 🧘 **No noise.** There is no glow, no blur, no sun and no grid floor. Motion shows only where it has a meaning: a 539 ms fade when the focus moves, and no fade when Reduce Motion is on.
 
