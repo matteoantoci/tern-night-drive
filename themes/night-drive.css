@@ -10,9 +10,10 @@
 	--code-bg: #181225;
 	--ink: #ece6f5;
 	--t1: #ece6f5;
-	--t2: #b6abc9;
-	--t3: #8f84a4;
-	/* At least 4.5:1 (WCAG AA) on --page and --tv-bg, so dim text stays readable at small sizes. */
+	/* The text ladder: even lightness steps (L* 92, 79, 66, 54), so each level reads as its own.
+	   --t4 is the lowest: at least 4.5:1 (WCAG AA) on --page and --tv-bg, so dim text stays readable. */
+	--t2: #c9c0d8;
+	--t3: #a69cb8;
 	--t4: #867d9b;
 	--accent: #ff5cc8;
 	/* --a1 and --a2 make Tern's --grad: the border of primary buttons and the 1px line on top of
@@ -61,8 +62,8 @@
 	/* omp's accent, used for charts, tones and highlights: the palette blue, so that pink
 	   stays for focus and input, and data still has a color. */
 	--omp-accent: #6e8bff;
-	--omp-muted: #8f84a4;
-	--omp-dim: #716788;
+	--omp-muted: var(--t3);
+	--omp-dim: var(--t4);
 	--omp-success: #72f1b8;
 	--omp-warning: #fede5d;
 	--omp-error: #fe4450;
