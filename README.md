@@ -41,6 +41,8 @@ Each color has one job. A color that means "focus" never means "data".
 | ![](https://placehold.co/18x18/140f1f/140f1f.png) | **Night** | `#140f1f` | The page behind the tiles |
 | ![](https://placehold.co/18x18/1c1629/1c1629.png) | **Dusk** | `#1c1629` | Terminal and pane background |
 
+Text uses 4 levels of lavender gray, from `#ece6f5` to `#867d9b`, in even lightness steps. Each level has at least 4.5:1 contrast (WCAG AA) on the page and the terminal background, so dim text stays readable at small sizes.
+
 ## 🚀 Install
 
 > [!NOTE]
