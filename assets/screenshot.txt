@@ -4,15 +4,21 @@ appearance dark
 css user-theme.css @THEME@
 style islands
 padding 14
-status-bar on
+widgets set cwd git spacer lines size status
+widgets look plain
 ready
 
-# Tab 1: the ANSI palette beside the theme file.
+# Tab 1: the Files pane, the ANSI palette above a demo agent turn with tool calls, and the theme file.
 rename "night drive"
+files root @REPO@
+files expand themes
 run "cd @REPO@ && clear && sh assets/palette.sh"
 ready
 file open @REPO@/themes/night-drive.css split 2
 focus left
+split down
+surface-play "@REPO@/assets/demo-surface.jsonl"
+focus up
 
 # Two more tabs, to show the flat tab cells.
 tab new

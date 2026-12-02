@@ -11,7 +11,7 @@ Neon shows only where your focus is. Tiles are square, tabs are flat, and the re
 ![macOS](https://img.shields.io/badge/macOS-supported-72f1b8?style=flat-square&labelColor=140f1f)
 ![MIT license](https://img.shields.io/badge/license-MIT-ff7edb?style=flat-square&labelColor=140f1f)
 
-<img src="assets/overview.png" alt="Night Drive in Tern: a shell with the 16 ANSI colors and a build log beside the theme file, a pink and cyan frame on the focused pane, flat mono tabs on top" width="100%">
+<img src="assets/overview.png" alt="Night Drive in Tern: a mono file tree, a shell with the 16 ANSI colors and a build log above a demo agent turn with mono tool calls, the theme file on the right, a pink and cyan frame on the focused pane, flat mono tabs on top" width="100%">
 
 </div>
 
@@ -86,8 +86,8 @@ tern ctl theme night-drive
 
 **🔤 Type**
 
-- Mono for the frame and for machine text: the tab bar, the status line, the composer, code, paths.
-- Sans for content that you read: chat, menus, sidebars.
+- Mono for the frame and for machine text: the tab bar, the status line, the composer, the command palette, the file tree, tool calls, code, paths.
+- Sans for content that you read: chat, menus, the agents panel.
 - No italic for emphasis.
 
 </td>
@@ -120,7 +120,7 @@ tern ctl theme night-drive
 <img src="assets/palette.png" alt="The command palette in Night Drive: a flat dark panel with a pink and cyan frame over a dimmed window" width="100%">
 </div>
 
-The palette gets the same 2-color frame as the focused pane. The palette and every dialog get a flat background and a 50 % scrim, after Omarchy's popups.
+The palette gets the same 2-color frame as the focused pane, and its text is mono. The palette and every dialog get a flat background and a 50 % scrim, after Omarchy's popups.
 
 ## 📸 Screenshots
 
@@ -142,6 +142,7 @@ tern-night-drive/
 ├── LICENSE                # MIT
 ├── assets/
 │   ├── screenshot.txt     # the screenshot scenario
+│   ├── demo-surface.jsonl # the demo agent turn with tool calls in the overview
 │   ├── shoot.sh           # renders the screenshots offscreen
 │   └── palette.sh         # prints the 16 ANSI colors
 └── research/
