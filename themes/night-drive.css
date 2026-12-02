@@ -3,15 +3,15 @@
 	color-scheme: dark;
 	--page: #140f1f;
 	--tv-bg: #1c1629;
-	--tv-fg: #ece6f5;
-	--tv-cur: #ff5cc8;
-	--tv-cur-ink: #1c1629;
+	--tv-fg: var(--t1);
+	--tv-cur: var(--accent);
+	--tv-cur-ink: var(--tv-bg);
 	--card: #251e35;
 	--code-bg: #181225;
 	/* The popover face (the composer, menus, popovers). Tern fills this internal channel from the base
 	   theme (titanium), so without it the composer is titanium's gray #282b34, not night purple. */
 	--tn-pop: var(--card);
-	--ink: #ece6f5;
+	--ink: var(--t1);
 	--t1: #ece6f5;
 	/* The text ladder: even lightness steps (L* 92, 79, 66, 54), so each level reads as its own.
 	   --t4 is the lowest: at least 4.5:1 (WCAG AA) on --page and --tv-bg, so dim text stays readable. */
@@ -31,6 +31,11 @@
 	--bad: #fe4450;
 	--warn: #fede5d;
 	--live: #36f9f6;
+	/* Night Drive's own role tokens, not Tern's: each job has one value here, and the tokens below
+	   point at it, so a variant sets each job once. Blue is for omp data: charts, bullets, tones. */
+	--data: #6e8bff;
+	--link: var(--live);
+	--code-ink: var(--warn);
 	--ansi0: #272036;
 	--ansi1: #fe4450;
 	--ansi2: #72f1b8;
@@ -57,19 +62,19 @@
 	--tk-punct: #857b9c;
 	/* Chat headings in white: size and weight mark them, and pink stays for focus and input. */
 	--omp-mdHeading: var(--t1);
-	--omp-mdLink: #36f9f6;
-	--omp-mdCode: #fede5d;
-	--omp-toolTitle: #36f9f6;
-	--omp-toolDiffAdded: #72f1b8;
-	--omp-toolDiffRemoved: #fe4450;
-	/* omp's accent, used for charts, tones and highlights: the palette blue, so that pink
+	--omp-mdLink: var(--link);
+	--omp-mdCode: var(--code-ink);
+	--omp-toolTitle: var(--link);
+	--omp-toolDiffAdded: var(--ok);
+	--omp-toolDiffRemoved: var(--bad);
+	/* omp's accent, used for charts, tones and highlights: the data blue, so that pink
 	   stays for focus and input, and data still has a color. */
-	--omp-accent: #6e8bff;
+	--omp-accent: var(--data);
 	--omp-muted: var(--t3);
 	--omp-dim: var(--t4);
-	--omp-success: #72f1b8;
-	--omp-warning: #fede5d;
-	--omp-error: #fe4450;
+	--omp-success: var(--ok);
+	--omp-warning: var(--warn);
+	--omp-error: var(--bad);
 	/* omp colors code in chat with these tokens first, so they point at the --tk-* palette above.
 	   Without them, code blocks in omp chats use the base theme's syntax colors. */
 	--omp-syntaxKeyword: var(--tk-keyword);
@@ -84,24 +89,24 @@
 	/* Span and tone colors, pinned to this palette so that no base-theme color leaks in. */
 	--sf-c-muted: var(--t3);
 	--sf-c-dim: var(--t4);
-	--sf-c-accent: #6e8bff;
+	--sf-c-accent: var(--data);
 	--sf-c-success: var(--ok);
 	--sf-c-warning: var(--warn);
 	--sf-c-error: var(--bad);
-	--sf-c-info: #6e8bff;
-	--sf-c-link: #36f9f6;
-	--sf-c-num: #f97e72;
+	--sf-c-info: var(--data);
+	--sf-c-link: var(--link);
+	--sf-c-num: var(--tk-number);
 	--sf-c-path: var(--t1);
 	--sf-c-key: var(--t2);
 	--sf-c-ins: var(--ok);
 	--sf-c-del: var(--bad);
-	--sf-c-code: #fede5d;
-	--sf-accent: #6e8bff;
-	--sf-info: #6e8bff;
+	--sf-c-code: var(--code-ink);
+	--sf-accent: var(--data);
+	--sf-info: var(--data);
 	--sf-muted: var(--t3);
-	--tv-sel: rgb(from #ff5cc8 r g b / 12%);
-	--tv-sel-a: rgb(from #ff5cc8 r g b / 12%);
-	--tv-sel-b: rgb(from #ff5cc8 r g b / 12%);
+	--tv-sel: rgb(from var(--accent) r g b / 12%);
+	--tv-sel-a: rgb(from var(--accent) r g b / 12%);
+	--tv-sel-b: rgb(from var(--accent) r g b / 12%);
 	/* Scrim behind the command palette and every other modal (after Omarchy's popups), and a flat
 	   modal background: Tern's default adds a pink glow from --accent. */
 	--modal-dim: rgb(from var(--page) r g b / 50%);
