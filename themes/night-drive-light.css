@@ -1,0 +1,503 @@
+/* Night Drive Light: the light version of Night Drive, a synthwave Tern theme.
+   Source: https://github.com/matteoantoci/tern-night-drive
+   The neon keeps its night brightness on a dusk frame, and inside the paper panes it is only a fill.
+   Every text is a dark ink, so text meets WCAG AA. Tern's dim of unfocused panes would lower every
+   contrast in those panes by about a third, so this theme turns it off. */
+:root {
+	color-scheme: light;
+	/* The neon, unchanged from the dark theme. These four never color text: on white, cyan is 1.3:1
+	   and pink 2.7:1, so they only fill tabs, bands, selections and marks under dark ink. */
+	--neon-pink: #ff5cc8;
+	--neon-cyan: #36f9f6;
+	--neon-blue: #6e8bff;
+	--neon-yellow: #fede5d;
+	/* The one exception: the bar cursor is too narrow to be a band, so it takes the neon pink taken
+	   down only to 3:1 on the terminal. Cyan has no such step: at 3:1 it is a teal, no longer neon. */
+	--pink-line: #f01fa6;
+	/* The dusk frame: the tab bar, the gutter between the tiles and the status line are a mid-dark
+	   dusk purple (L* 24), so the neon shines on them as in the dark theme, and the jump to the paper
+	   is about half of night's. You never read on it: every pane, the Files pane too, is paper. */
+	--page: #3d3352;
+	--frame-t1: #f4f0fa;
+	--frame-t2: #e2dbec;
+	--frame-t3: #d0c7de;
+	--frame-t4: #bfb5cf;
+	/* The resting pane frame, between the dusk gutter and the paper: 4:1 on the dusk. */
+	--frame-rest: #9e93b3;
+	/* Ink on a neon fill, outside the frame scope that sets --t1 to the frame text. */
+	--neon-ink: #1a1426;
+	/* The paper: lavender, and no surface is pure white, so a long session in a bright room has less
+	   glare: code blocks L* 93, the terminal L* 96 and popovers L* 98. */
+	/* A surface's status bar falls back to --page, which is dusk: inside a paper pane it takes the
+	   code block paper instead. */
+	--sf-status-bg: var(--code-bg);
+	/* Panes are opaque paper. In a glass window (Settings › Appearance › Window opacity) Tern draws the
+	   pane background at about 80%, over the dusk page, which turned the paper to L* 83 and took dim
+	   text below 4.5:1. The dusk frame is opaque too, so the glass would show nowhere. */
+	--panel: var(--tv-bg);
+	--tv-bg: #f6f3fa;
+	/* Text that programs do not color. A step darker than --t1, so that faint text (SGR 2), which
+	   Tern draws as a 58% mix into the background, keeps 4.5:1. */
+	--tv-fg: #120d1c;
+	/* The cursor is a stroke, so it is the 3:1 pink, with an ink glyph on it as a block. */
+	--tv-cur: var(--pink-line);
+	--tv-cur-ink: var(--t1);
+	--card: #fbf9fd;
+	--code-bg: #eeeaf4;
+	/* The popover face (the composer, menus, popovers). Tern fills this internal channel from the base
+	   theme (light), so the token is set here as well. */
+	--tn-pop: var(--card);
+	/* The light base sets its own raised and table-head grays; they take the paper tints here. */
+	--raise: #f1edf6;
+	--tbl-head: var(--code-bg);
+	/* The opaque soft fill, rails and the modal scrim: the light base has a cool gray, a slate blue and
+	   a beige scrim. */
+	--fog: var(--code-bg);
+	--rail: var(--ansi8);
+	--dim: var(--modal-dim);
+	/* Popover and modal edges: the light base draws a 95% white glass rim on the command palette and a
+	   soft drop shadow under popovers. On paper the rim is a white line outside the frame, and the
+	   shadow is a blur, so a flat 1px ink line replaces both. */
+	--rim: linear-gradient(transparent, transparent);
+	--modal-rim: transparent;
+	--pop-edge: rgb(from var(--ink) r g b / 22%);
+	--pop-shadow: 0 0 0 1px var(--pop-edge);
+	--pop-shadow-busy: var(--pop-shadow);
+	--modal-shadow: var(--pop-shadow);
+	--modal-shadow-busy: var(--pop-shadow);
+	/* No backdrop blur behind popovers and modals (the base blurs at 30px): they are flat. */
+	--pop-filter: none;
+	--modal-filter: none;
+	--ink: var(--t1);
+	/* The ink ladder: night purple, darkened. --t4 is the lowest: at least 4.5:1 on --tv-bg,
+	   --code-bg and --card, so dim text stays readable. The frame scope has its own ladder. */
+	--t1: #1a1426;
+	--t2: #3a3250;
+	--t3: #51486a;
+	--t4: #605879;
+	/* --accent is the pink ink: Tern draws rings and focus marks with it, and also some labels
+	   (status widgets, counts, the current day), so it is a text color at 4.5:1. The cursor keeps the
+	   brighter stroke pink, and the tints below use the full neon. */
+	--accent: #c60083;
+	--a1: var(--neon-pink);
+	--a2: var(--neon-cyan);
+	--grad-ink: var(--t1);
+	--accent-ink: var(--t1);
+	--accent-fill: #2a1f3d;
+	/* The user's own messages and the user tone: Tern's orange pen (2.9:1 on its tint). The user's
+	   messages are input, so they take the pink ink. */
+	--ink-pen: var(--accent);
+	--ink-pen-fill: var(--accent);
+	/* The face of primary buttons (Tern's internal channel, else the base theme's): the full neon
+	   gradient under ink, the same stroke as the active tab. */
+	--tn-grad-face: var(--grad);
+	/* Chart series 4 in light appearance (Tern's internal channel, else the base theme's cyan). */
+	--tn-cyan-mark: var(--ansi14);
+	/* State colors carry text and icons, so they are dark inks of the dark theme's hues. */
+	--ok: #0c7445;
+	/* Red one step darker than the other inks: error badges put it on its own 10% and 14% tint. */
+	--bad: #b10000;
+	/* Warn is a gold, the yellow of the ANSI table: an orange sits too close to the error red at this
+	   lightness (OKLab 0.08), so warnings and errors looked alike. The gold is 0.155 from the red. */
+	--warn: #875e00;
+	/* Tern uses --live for text and icons (a working tab, the pending tone), so it is the cyan ink.
+	   The neon cyan itself only fills. */
+	--live: #036e6d;
+	--ok-fill: #0c7445;
+	--bad-fill: #ce010e;
+	--live-fill: var(--live);
+	/* Night Drive's own role tokens: the ink that each neon job uses when it has to be text. */
+	--data: #2f45c4;
+	--link: var(--live);
+	/* Inline code and keywords: the sunset orange. A yellow ink dark enough for 4.5:1 on paper turns
+	   olive (chroma 0.10 against 0.22 to 0.25 for the pink, blue and red inks); the orange keeps 0.15. */
+	--code-ink: #ad4500;
+	/* ANSI: 1 to 6 are inks (4.5:1 and up), and 9 to 14 are brighter versions at 4.5:1, because Tern
+	   draws bold colored text with them. 8 (bright black: hints, autosuggestions) is 5:1. */
+	--ansi0: #1a1426;
+	--ansi1: #d7010f;
+	--ansi2: #0c7a49;
+	/* ANSI yellow stays a gold, not the orange of warn: programs use yellow and red as two signals,
+	   and the orange is too close to ANSI red in the terminal. */
+	--ansi3: #8c6200;
+	--ansi4: #2c57ff;
+	--ansi5: #c90091;
+	--ansi6: #047776;
+	--ansi7: #d8d2e2;
+	--ansi8: #6b6281;
+	--ansi9: #d41733;
+	--ansi10: #007c42;
+	--ansi11: #8a6600;
+	--ansi12: #4a62d1;
+	--ansi13: #ca0099;
+	--ansi14: #007878;
+	--ansi15: #ffffff;
+	/* Syntax: keywords take the code orange, strings a synthwave violet, numbers the ANSI gold, so the
+	   five code hues (orange, violet, gold, teal, pink) stay apart. */
+	--tk-keyword: var(--code-ink);
+	--tk-string: #8b16ff;
+	--tk-function: var(--live);
+	--tk-type: #c0008a;
+	--tk-number: var(--ansi3);
+	/* Comments one step lighter than operators and punctuation, so the two dim tiers differ. */
+	--tk-comment: #6a6285;
+	--tk-operator: var(--t4);
+	--tk-punct: var(--t4);
+	/* Editor line numbers: Tern mixes 30% text into the background (1.9:1 on this paper), so they take
+	   the lowest text level instead (6:1), and the current line the second level. */
+	--ed-num: var(--t4);
+	--ed-num-cur: var(--t2);
+	/* The syntax tokens that the dark theme leaves to its base: the light base has its own teal,
+	   purple, olive and red for them, so they point at the roles above. */
+	--tk-doc: var(--tk-comment);
+	--tk-macro: var(--tk-keyword);
+	--tk-variable: var(--t1);
+	--tk-property: var(--t2);
+	--tk-escape: var(--tk-string);
+	--tk-constant: var(--tk-number);
+	--tk-tag: var(--tk-type);
+	--tk-heading: var(--t1);
+	--tk-link: var(--link);
+	/* Chat headings in ink: size and weight mark them. */
+	--omp-mdHeading: var(--t1);
+	--omp-mdLink: var(--link);
+	--omp-mdCode: var(--code-ink);
+	--omp-toolTitle: var(--link);
+	--omp-toolDiffAdded: var(--ok);
+	--omp-toolDiffRemoved: var(--bad);
+	--omp-accent: var(--data);
+	--omp-muted: var(--t3);
+	--omp-dim: var(--t4);
+	--omp-success: var(--ok);
+	--omp-warning: var(--warn);
+	--omp-error: var(--bad);
+	--omp-syntaxKeyword: var(--tk-keyword);
+	--omp-syntaxString: var(--tk-string);
+	--omp-syntaxFunction: var(--tk-function);
+	--omp-syntaxType: var(--tk-type);
+	--omp-syntaxNumber: var(--tk-number);
+	--omp-syntaxComment: var(--tk-comment);
+	--omp-syntaxOperator: var(--tk-operator);
+	--omp-syntaxPunctuation: var(--tk-punct);
+	--omp-syntaxVariable: var(--t1);
+	/* The omp tokens that the dark theme leaves to its base. In light appearance the base draws list
+	   bullets gray green and quotes neutral gray, so they point at the roles above. */
+	--omp-text: var(--t1);
+	--omp-userMessageText: var(--t1);
+	--omp-mdCodeBlock: var(--t1);
+	--omp-mdHr: var(--ansi8);
+	--omp-mdLinkUrl: var(--t3);
+	--omp-mdListBullet: var(--data);
+	--omp-mdQuote: var(--t3);
+	--omp-mdQuoteBorder: var(--ansi8);
+	--omp-thinkingText: var(--t3);
+	--omp-toolOutput: var(--t2);
+	--omp-customMessageLabel: var(--data);
+	--omp-statusLineModel: var(--data);
+	--omp-statusLineSubagents: var(--data);
+	--omp-statusLinePath: var(--t2);
+	--omp-statusLineCost: var(--t3);
+	--omp-statusLineGitClean: var(--ok);
+	/* Span and tone colors, pinned to this palette so that no base-theme color leaks in. */
+	--sf-c-muted: var(--t3);
+	--sf-c-dim: var(--t4);
+	--sf-c-accent: var(--data);
+	--sf-c-success: var(--ok);
+	--sf-c-warning: var(--warn);
+	--sf-c-error: var(--bad);
+	--sf-c-info: var(--data);
+	--sf-c-link: var(--link);
+	--sf-c-num: var(--tk-number);
+	--sf-c-path: var(--t1);
+	--sf-c-key: var(--t2);
+	--sf-c-ins: var(--ok);
+	--sf-c-del: var(--bad);
+	--sf-c-code: var(--code-ink);
+	--sf-accent: var(--data);
+	--sf-info: var(--data);
+	--sf-muted: var(--t3);
+	/* The highlighter itself: the selection is a pink-to-cyan stroke at about a quarter of the neon,
+	   strong enough to see on the paper, light enough that the dimmest text (--t4) keeps 4.5:1. */
+	--tv-sel: rgb(from var(--neon-pink) r g b / 28%);
+	--tv-sel-a: rgb(from var(--neon-pink) r g b / 28%);
+	--tv-sel-b: rgb(from var(--neon-cyan) r g b / 44%);
+	/* Search marks: the yellow highlighter for matches and the current match, pink and cyan for the
+	   other marks. Pink stops at 28%, the selection's strength. */
+	--tv-m1: rgb(from var(--neon-yellow) r g b / 75%);
+	--tv-m2: rgb(from var(--neon-pink) r g b / 28%);
+	--tv-m3: rgb(from var(--neon-cyan) r g b / 55%);
+	--sf-mark-bg: rgb(from var(--neon-blue) r g b / 30%);
+	--tv-hit: var(--neon-yellow);
+	/* The active tab is the full neon, pink to cyan, under ink. The selected row is a pink stroke at
+	   18%, so --t4 on it keeps 4.5:1 on the paper. The command palette sets its own row below. */
+	--tab-fill-a: var(--neon-pink);
+	--tab-fill-b: var(--neon-cyan);
+	--row-cur: rgb(from var(--neon-pink) r g b / 18%);
+	--sf-sel: var(--row-cur);
+	/* Scrim behind the command palette and every other modal: dusk at 60%, so a modal reads as the
+	   frame closing in. A flat modal background. */
+	--modal-dim: rgb(from var(--page) r g b / 60%);
+	--modal-bg: rgb(from var(--card) r g b / 98%);
+	--r-chip: 0px;
+	--r-ctl: 0px;
+	--r-card: 0px;
+	--r-panel: 0px;
+	--tn-island-r: 0px;
+	--tn-tile-r: 0px;
+}
+
+/* Square corners, part 2: every element and every ::before and ::after with a fixed radius. */
+*,
+*::before,
+*::after {
+	border-radius: 0;
+}
+
+/* Only the parts that Tern turns with a rotate animation stay round. */
+.sf-orbit, .sf-orbit > i,
+.sf-tool-spin, .sf-tool-spin::after,
+.sf-trace-spin, .sf-trace-spin::after,
+.kg-spin, .ki-spin, .gp-spin,
+.cy-blob,
+.ed-dirty.saving, .tn-dirty.saving,
+.tn-hd-stp.act .mk, .tn-hd-stp.act .mk::after,
+.mdl-go.busy::after {
+	border-radius: 50%;
+}
+
+/* The frame scope: the tab bar and the status line take the dark theme's text levels and line steps
+   on the dusk, so Tern's own rules inside them (names, hairlines, hover fills) draw light on dusk.
+   Tern derives the line steps once on the root, so they are set here again. Every level is 5.9:1 or
+   more on the dusk. */
+#tabbar,
+#widgetbar {
+	color-scheme: dark;
+	--ink: var(--frame-t1);
+	--t1: var(--frame-t1);
+	--t2: var(--frame-t2);
+	--t3: var(--frame-t3);
+	--t4: var(--frame-t4);
+	--l1: rgb(from var(--frame-t1) r g b / 7%);
+	--l2: rgb(from var(--frame-t1) r g b / 10%);
+	--l3: rgb(from var(--frame-t1) r g b / 15%);
+	--l4: rgb(from var(--frame-t1) r g b / 24%);
+	--chip-bg: rgb(from var(--frame-t1) r g b / 7%);
+	/* State and accent colors as text on the dusk (status widgets, tab state icons): the dark theme's
+	   neon, with pink and red one step lighter, so each one is 4.5:1 or more. */
+	--accent: #ff6ccd;
+	--accent-ink: var(--frame-t1);
+	--live: var(--neon-cyan);
+	--ok: #72f1b8;
+	--warn: #fede5d;
+	--bad: #ff7f8a;
+	color: var(--frame-t1);
+}
+
+#tabbar {
+	background: var(--page);
+	box-shadow: inset 0 -1px 0 rgb(from var(--ink) r g b / 8%);
+}
+
+.tb-tabs {
+	gap: 0;
+	box-shadow: inset 1px 0 0 rgb(from var(--ink) r g b / 10%);
+}
+
+#tabbar [role='tab'] {
+	box-sizing: border-box;
+	height: 100%;
+	flex: 0 1 240px;
+	width: 240px;
+	min-width: 0;
+	max-width: 240px;
+	margin: 0;
+	padding: 0 12px;
+	border-right: 1px solid rgb(from var(--ink) r g b / 10%);
+}
+
+/* Hover and pressed tabs: the dark theme's fills, light ink on the dusk. */
+#tabbar [role='tab']:hover {
+	background: rgb(from var(--ink) r g b / 8%);
+}
+
+#tabbar [role='tab']:active {
+	background: rgb(from var(--ink) r g b / 22%);
+}
+
+/* The Files pane is paper, not frame. */
+nav.ft {
+	background: var(--tv-bg);
+}
+
+/* Tern paints other surfaces with --page too, and they carry the paper ink: the drawer, the
+   preferences sheet, the empty stage, the find bar and the update check. They take the paper as
+   their page, so their dark text stays on light. */
+#tn-drawer,
+.dw-tab,
+.dw-pane,
+body > .pf.sheet,
+.tn-hello,
+.tn-find,
+.at-check {
+	--page: var(--tv-bg);
+}
+
+#tabbar .tt .tx {
+	flex: 1 1 auto;
+}
+
+/* Active tab: the full neon fill, pink to cyan, at night brightness. On the dusk its pink end has
+   4.3:1 and its cyan end 8.9:1, so the fill itself is the edge. */
+#tabbar [role='tab'][aria-selected='true'] {
+	background-color: transparent;
+	background-image: linear-gradient(90deg, var(--tab-fill-a), var(--tab-fill-b));
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+}
+
+/* Everything on the neon is ink, every part of the tab: Tern draws parts of a title (for example a
+   ticket key) in --t3, and a working tab's title as a shimmer painted from the text levels, which
+   are the light frame levels here. So the tab sets every text level and the shimmer to the ink.
+   The ink is 6.4:1 or more across the gradient. */
+#tabbar [role='tab'][aria-selected='true'] {
+	--ink: var(--neon-ink);
+	--t1: var(--neon-ink);
+	--t2: var(--neon-ink);
+	--t3: var(--neon-ink);
+	--t4: var(--neon-ink);
+	--sh-lo: var(--neon-ink);
+	--sh-mid: var(--neon-ink);
+	--sh-hi: var(--neon-ink);
+}
+
+#tabbar [role='tab'][aria-selected='true'],
+#tabbar [role='tab'][aria-selected='true'] * {
+	color: var(--neon-ink);
+}
+
+/* Framed tiles: a 2px frame on every pane. Tern keeps a ring of --page between the frame and the
+   pane, so the frame sits on the dusk on both sides: at rest a light lavender (4:1 on the dusk). */
+section.tn-pane::after {
+	content: "";
+	position: absolute;
+	top: 0; right: 0; bottom: 0; left: 0;
+	border: 2px solid var(--frame-rest);
+	pointer-events: none;
+	z-index: 5;
+	transition: border-color 539ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	section.tn-pane::after {
+		transition: none;
+	}
+}
+
+/* The focused frame: pink on the top and left edges, cyan on the right and bottom, at night
+   brightness, as in the dark theme: on the dusk pink has 4.3:1 and cyan 8.9:1. */
+section.tn-pane.on::after {
+	border-color: var(--neon-pink) var(--neon-cyan) var(--neon-cyan) var(--neon-pink);
+}
+
+.tn-stage .tn-pane.multi:is(.on, .was):not(.headed) .tn-body::before {
+	opacity: 0;
+}
+
+/* No dim on unfocused panes: Tern's veil (--tv-bg with 16% ink, at the Unfocused dim setting) would
+   lower every contrast in those panes by about a third, below 4.5:1. The frame shows focus. */
+.tn-pane.dim .tn-veil,
+.tn-pane.dim .tn-head::after {
+	opacity: 0;
+}
+
+/* Command palette: the same band and ink line as the focused pane. */
+.tn-cmdk {
+	border: 3px solid;
+	border-color: var(--neon-pink) var(--neon-cyan) var(--neon-cyan) var(--neon-pink);
+	box-shadow: inset 0 0 0 1px var(--t1);
+}
+
+/* The palette's selected row is the pink highlighter too: the palette is input. Tern sets --row-cur
+   again on .cmdk (to its gray), so the rule sets it there. */
+:is(.tn-cmdk, .cmdk) {
+	--row-cur: rgb(from var(--neon-pink) r g b / 26%);
+}
+
+/* Terminal scrollbar: a gray square thumb that turns pink under the pointer or while dragged. */
+.tv-thumb {
+	background: var(--ansi8);
+}
+
+.tv-bar:hover .tv-thumb,
+.tv-bar.drag .tv-thumb {
+	background: var(--accent);
+}
+
+[data-role='omp.editor'] {
+	box-shadow: inset 0 0 0 1px rgb(from var(--ink) r g b / 14%);
+}
+
+.sf-expand {
+	background: rgb(from var(--card) r g b / 60%);
+}
+
+/* Tab program icons by state, in the state inks. */
+.tn-face[data-st='working'] { color: var(--live); }
+.tn-face[data-st='waiting'] { color: var(--warn); }
+.tn-face[data-st='bell'] { color: var(--warn); }
+.tn-face[data-st='failed'] { color: var(--bad); }
+.tn-face[data-st='done'] { color: var(--ok); }
+
+#tabbar :is(.nm, .sub),
+.tn-cmdk :is(.ck-top, .ck-label, .ck-sub, .ck-hint, .ck-group, .ck-foot, .kbd, .kit-tab),
+nav.ft :is(.lbl, .ft-title, .ft-foot .br),
+.sf-tool-head :is(.sf-tool-title, .sf-tool-target, .sf-tool-meta),
+#widgetbar .wg *:not(.wg-ico):not(.wg-status-ico):not(.ico),
+[data-role^='omp.editor'],
+[data-role^='omp.editor'] *:not(.ico):not(.icon):not(.sf-icon):not(.sf-t-icon) {
+	font-family: 'JetBrainsMono Nerd Font Mono', 'JetBrainsMono NFM', ui-monospace, monospace;
+}
+
+#tabbar .icon-btn:hover,
+[data-role^='omp.editor'] .sf-act:hover {
+	background: rgb(from var(--ink) r g b / 6%);
+	box-shadow: inset 0 0 0 1px rgb(from var(--ink) r g b / 25%);
+}
+
+#tabbar .icon-btn:active,
+[data-role^='omp.editor'] .sf-act:active {
+	background: rgb(from var(--ink) r g b / 16%);
+}
+
+[data-role^='omp.thinking'] *,
+[data-role='omp.recap'] *,
+.sf-ed-ph * {
+	font-style: normal;
+}
+
+/* The Console chat style sets its quote color (tool targets) on its own root, 4.3:1 on this paper. */
+.sf-chat-console {
+	--cn-quote: var(--warn);
+}
+
+/* Working state: Tern draws it in --accent (the "1 working" badge in the command palette, .tn-st,
+   and the dock cards). Pink is for focus and input, and working is live, so it takes the teal ink
+   (5.8:1 on the palette). Waiting, failed and bell keep Tern's own colors. */
+.tn-st[data-st='working'] {
+	--sh: var(--live);
+}
+
+.tn-dk-c[data-st='working'] {
+	--st: var(--live);
+}
+
+/* The Reader chat style draws its stop button and the hovered send button as an ink disc with a
+   glyph in --page, which Tern expects to be the paper. Here --page is the dusk, so the glyph was
+   dusk on ink (1.5:1). The glyph takes the paper instead. */
+.sf-chat-reader [data-role='omp.composer.stop']::before {
+	background: var(--tv-bg);
+}
+
+.sf-chat-reader [data-role='omp.composer.send']:hover .kbd {
+	color: var(--tv-bg);
+}

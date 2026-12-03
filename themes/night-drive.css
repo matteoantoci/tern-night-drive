@@ -11,6 +11,18 @@
 	/* The popover face (the composer, menus, popovers). Tern fills this internal channel from the base
 	   theme (titanium), so without it the composer is titanium's gray #282b34, not night purple. */
 	--tn-pop: var(--card);
+	/* Popover and modal edges: titanium draws a 4% white glass rim and blurred black drop shadows,
+	   which break the no-blur rule. A flat 1px ink line at 14% replaces them, as the tab dividers. */
+	--rim: linear-gradient(transparent, transparent);
+	--modal-rim: transparent;
+	--pop-edge: rgb(from var(--ink) r g b / 14%);
+	--pop-shadow: 0 0 0 1px var(--pop-edge);
+	--pop-shadow-busy: var(--pop-shadow);
+	--modal-shadow: var(--pop-shadow);
+	--modal-shadow-busy: var(--pop-shadow);
+	/* No backdrop blur behind popovers and modals (titanium blurs at 30px): they are flat. */
+	--pop-filter: none;
+	--modal-filter: none;
 	--ink: var(--t1);
 	--t1: #ece6f5;
 	/* The text ladder: lightness steps of L* 92, 79, 66 and 57, so each level reads as its own.
@@ -29,6 +41,10 @@
 	   use the neutral ramp. */
 	--accent-ink: var(--t1);
 	--accent-fill: #4a3f63;
+	/* The user's own messages and the user tone: Tern's orange pen. The user's messages are input, so
+	   they take the pink; the fill under white text is a deeper pink (6.3:1). */
+	--ink-pen: var(--accent);
+	--ink-pen-fill: #b8007f;
 	--ok: #72f1b8;
 	--bad: #fe4450;
 	--warn: #fede5d;
@@ -46,7 +62,9 @@
 	--ansi5: #ff7edb;
 	--ansi6: #36f9f6;
 	--ansi7: #e0d5f0;
-	--ansi8: #7d7295;
+	/* Bright black (hints, autosuggestions) is text: 4.5:1 on the terminal. It also draws the resting
+	   pane frames and the scrollbar thumb. */
+	--ansi8: #877d9d;
 	--ansi9: #ff6b7a;
 	--ansi10: #9dffd5;
 	--ansi11: #fff19a;
@@ -63,6 +81,21 @@
 	--tk-comment: #9a91b2;
 	--tk-operator: var(--t4);
 	--tk-punct: var(--t4);
+	/* Editor line numbers: Tern mixes 30% text into the background (about 2:1), so they take the
+	   lowest text level instead, and the current line the second level. */
+	--ed-num: var(--t4);
+	--ed-num-cur: var(--t2);
+	/* The syntax tokens that Tern leaves to the base theme (titanium's teal, pink, olive and red),
+	   pointed at the roles above. */
+	--tk-doc: var(--tk-comment);
+	--tk-macro: var(--tk-keyword);
+	--tk-variable: var(--t1);
+	--tk-property: var(--t2);
+	--tk-escape: var(--tk-string);
+	--tk-constant: var(--tk-number);
+	--tk-tag: var(--tk-type);
+	--tk-heading: var(--t1);
+	--tk-link: var(--link);
 	/* Chat headings in white: size and weight mark them, and pink stays for focus and input. */
 	--omp-mdHeading: var(--t1);
 	--omp-mdLink: var(--link);
@@ -89,6 +122,24 @@
 	--omp-syntaxOperator: var(--tk-operator);
 	--omp-syntaxPunctuation: var(--tk-punct);
 	--omp-syntaxVariable: var(--t1);
+	/* The omp tokens that Tern otherwise takes from the base theme, pointed at the roles above:
+	   list bullets are data, quotes and rules are the neutral ramp. */
+	--omp-text: var(--t1);
+	--omp-userMessageText: var(--t1);
+	--omp-mdCodeBlock: var(--t1);
+	--omp-mdHr: var(--ansi8);
+	--omp-mdLinkUrl: var(--t3);
+	--omp-mdListBullet: var(--data);
+	--omp-mdQuote: var(--t3);
+	--omp-mdQuoteBorder: var(--ansi8);
+	--omp-thinkingText: var(--t3);
+	--omp-toolOutput: var(--t2);
+	--omp-customMessageLabel: var(--data);
+	--omp-statusLineModel: var(--data);
+	--omp-statusLineSubagents: var(--data);
+	--omp-statusLinePath: var(--t2);
+	--omp-statusLineCost: var(--t3);
+	--omp-statusLineGitClean: var(--ok);
 	/* Span and tone colors, pinned to this palette so that no base-theme color leaks in. */
 	--sf-c-muted: var(--t3);
 	--sf-c-dim: var(--t4);
@@ -239,6 +290,13 @@ section.tn-pane.on::after {
 	opacity: 0;
 }
 
+/* No dim on unfocused panes: Tern's veil (at the Unfocused dim setting, 20% by default) would take
+   dim text below 4.5:1 (--t4 to 3.6:1). The frame shows focus. */
+.tn-pane.dim .tn-veil,
+.tn-pane.dim .tn-head::after {
+	opacity: 0;
+}
+
 /* Command palette: the focus frame (the scrim is the --modal-dim token). */
 .tn-cmdk {
 	border: 2px solid;
@@ -310,4 +368,21 @@ nav.ft :is(.lbl, .ft-title, .ft-foot .br),
 [data-role='omp.recap'] *,
 .sf-ed-ph * {
 	font-style: normal;
+}
+
+/* The Console chat style sets its quote color (tool targets) on its own root: Tern's tan, so it
+   takes the yellow of inline code. */
+.sf-chat-console {
+	--cn-quote: var(--warn);
+}
+
+/* Working state: Tern draws it in --accent (the "1 working" badge in the command palette, .tn-st,
+   and the dock cards). Pink is for focus and input, and working is live, so it takes the cyan.
+   Waiting, failed and bell keep Tern's own colors. */
+.tn-st[data-st='working'] {
+	--sh: var(--live);
+}
+
+.tn-dk-c[data-st='working'] {
+	--st: var(--live);
 }
