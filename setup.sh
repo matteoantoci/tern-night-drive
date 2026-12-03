@@ -10,7 +10,10 @@ settings="$tern_dir/settings.json"
 # 1. Theme: link the file, so edits in the repo reload live, and select it for light and dark.
 mkdir -p "$tern_dir/themes"
 ln -sf "$repo/themes/night-drive.css" "$tern_dir/themes/night-drive.css"
-tern ctl theme night-drive
+# Tern finds a new theme file within about a second, so wait before you select it.
+sleep 2
+tern ctl theme dark night-drive
+tern ctl theme light night-drive
 
 # 2. Window settings with ctl commands. Each sets a fixed value, except status_bar,
 #    which is a toggle and so runs only when the status line is off.
