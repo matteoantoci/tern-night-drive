@@ -265,12 +265,14 @@
 	border-radius: 50%;
 }
 
-/* The frame scope: the tab bar and the status line take the dark theme's text levels and line steps
-   on the dusk, so Tern's own rules inside them (names, hairlines, hover fills) draw light on dusk.
-   Tern derives the line steps once on the root, so they are set here again. Every level is 5.9:1 or
-   more on the dusk. */
+/* The frame scope: the tab bar, the status line and the empty stage take the dark theme's text
+   levels and line steps on the dusk, so Tern's own rules inside them (names, hairlines, hover fills)
+   draw light on dusk. The empty stage ("No terminals open") has no surface of its own: it sits on the
+   stage's dusk. Tern derives the line steps once on the root, so they are set here again. Every level
+   is 5.9:1 or more on the dusk. */
 #tabbar,
-#widgetbar {
+#widgetbar,
+.tn-stage .tn-empty {
 	color-scheme: dark;
 	--ink: var(--frame-t1);
 	--t1: var(--frame-t1);
@@ -330,7 +332,7 @@ nav.ft {
 }
 
 /* Tern paints other surfaces with --page too, and they carry the paper ink: the drawer, the
-   preferences sheet, the empty stage, the find bar and the update check. They take the paper as
+   preferences sheet, the phone hello, the find bar and the update check. They take the paper as
    their page, so their dark text stays on light. */
 #tn-drawer,
 .dw-tab,
