@@ -65,9 +65,12 @@
 	--pop-shadow-busy: var(--pop-shadow);
 	--modal-shadow: var(--pop-shadow);
 	--modal-shadow-busy: var(--pop-shadow);
-	/* No backdrop blur behind popovers and modals (the base blurs at 30px): they are flat. */
+	/* No backdrop blur behind popovers and modals (the base blurs at 30px): they are flat. Tern
+	   leaves their fill transparent, because the glass paints the face, so the face is set here. */
 	--pop-filter: none;
 	--modal-filter: none;
+	--pop-fill: var(--card);
+	--modal-fill: var(--card);
 	--ink: var(--t1);
 	/* The ink ladder: night purple, darkened. --t4 is the lowest: at least 4.5:1 on --tv-bg,
 	   --code-bg and --card, so dim text stays readable. The frame scope has its own ladder. */

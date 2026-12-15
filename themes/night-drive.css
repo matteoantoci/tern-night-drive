@@ -20,9 +20,12 @@
 	--pop-shadow-busy: var(--pop-shadow);
 	--modal-shadow: var(--pop-shadow);
 	--modal-shadow-busy: var(--pop-shadow);
-	/* No backdrop blur behind popovers and modals (titanium blurs at 30px): they are flat. */
+	/* No backdrop blur behind popovers and modals (titanium blurs at 30px): they are flat. Tern
+	   leaves their fill transparent, because the glass paints the face, so the face is set here. */
 	--pop-filter: none;
 	--modal-filter: none;
+	--pop-fill: var(--card);
+	--modal-fill: var(--card);
 	--ink: var(--t1);
 	--t1: #ece6f5;
 	/* The text ladder: lightness steps of L* 92, 79, 66 and 57, so each level reads as its own.
