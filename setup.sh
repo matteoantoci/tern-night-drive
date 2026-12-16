@@ -20,6 +20,9 @@ tern ctl theme light night-drive-light
 # 2. Window settings with ctl commands. Tern replaced the status line with the widget bar, so the
 #    script places the status line's widgets only when the bar is empty, and keeps a bar you made.
 tern ctl style islands
+# Solid material: with no material key, Tern 0.9.58 draws the Clear glass at 60% opacity, which
+# shows the desktop through the dusk frame.
+tern ctl style solid
 tern ctl padding 14
 [ "$(tern ctl state | jq '.widgets.ids | length')" -gt 0 ] || tern ctl widgets classic
 
