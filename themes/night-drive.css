@@ -286,11 +286,17 @@ section.tn-pane.on::after {
 	border-color: var(--accent) var(--live) var(--live) var(--accent);
 }
 
-/* Tern's own focus marker: a 1px --grad line on top of the focused pane. Our frame is the only
-   focus marker (as in Omarchy), so the line is hidden. Tern's exact selector: if Tern renames it,
-   the line only shows again. */
-.tn-stage .tn-pane.multi:is(.on, .was):not(.headed) .tn-body::before {
-	opacity: 0;
+/* Tiles with tabs on top: Tern starts the stage --tn-card-in above the top of #panel, under the tab
+   bar, so the bar covers the top edge of each top frame. The stage starts at most at #panel. */
+html.tabs-h:is(.lay-tiles, .dense-islands):not(.lay-float) .tn-stage {
+	top: max(0px, calc(var(--tn-inset) - var(--tn-card-in)));
+}
+
+/* Tern's own focus marker: the .tn-focus element, a --grad line with a fade on top of the focused
+   pane, above the frame. Our frame is the only focus marker (as in Omarchy), so the marker is
+   hidden. If Tern renames the element, the line shows again and covers the top edge of the frame. */
+.tn-stage .tn-pane .tn-focus {
+	display: none;
 }
 
 /* No dim on unfocused panes: Tern's veil (at the Unfocused dim setting, 20% by default) would take

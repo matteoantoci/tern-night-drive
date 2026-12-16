@@ -404,8 +404,12 @@ section.tn-pane.on::after {
 	border-color: var(--neon-pink) var(--neon-cyan) var(--neon-cyan) var(--neon-pink);
 }
 
-.tn-stage .tn-pane.multi:is(.on, .was):not(.headed) .tn-body::before {
-	opacity: 0;
+html.tabs-h:is(.lay-tiles, .dense-islands):not(.lay-float) .tn-stage {
+	top: max(0px, calc(var(--tn-inset) - var(--tn-card-in)));
+}
+
+.tn-stage .tn-pane .tn-focus {
+	display: none;
 }
 
 /* No dim on unfocused panes: Tern's veil (--tv-bg with 16% ink, at the Unfocused dim setting) would
