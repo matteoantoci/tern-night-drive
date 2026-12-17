@@ -213,10 +213,6 @@
 	box-shadow: inset 0 -1px 0 rgb(from var(--ink) r g b / 8%);
 }
 
-#widgetbar {
-	background: var(--page);
-}
-
 /* Flat tab cells (after herdr-omarchy): full-height cells of one width, no gap,
    a 1px divider on each side, and the active tab marked by a tinted fill, not by a line. */
 .tb-tabs {
