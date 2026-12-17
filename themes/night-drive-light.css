@@ -18,6 +18,9 @@
 	   dusk purple (L* 24), so the neon shines on them as in the dark theme, and the jump to the paper
 	   is about half of night's. You never read on it: every pane, the Files pane too, is paper. */
 	--page: #3d3352;
+	/* Tern paints the window behind the panes with --tn-bg-2, not --page: without it the gutter and
+	   the widget bar show Tern's light gray, and the frame text on them is 1.2:1. */
+	--tn-bg-2: var(--page);
 	--frame-t1: #f4f0fa;
 	--frame-t2: #e2dbec;
 	--frame-t3: #d0c7de;
@@ -301,6 +304,10 @@
 #tabbar {
 	background: var(--page);
 	box-shadow: inset 0 -1px 0 rgb(from var(--ink) r g b / 8%);
+}
+
+#widgetbar {
+	background: var(--page);
 }
 
 .tb-tabs {
