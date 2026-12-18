@@ -263,11 +263,13 @@
 
 /* Framed tiles (after herdr-omarchy): a 2px solid muted frame on every pane, and on the
    focused pane a 45 degree pink-to-cyan gradient (Omarchy's gradient active border).
-   The frame is an overlay, so it does not change the pane size and takes no clicks. */
+   The frame is an overlay, so it does not change the pane size and takes no clicks. It sits on the
+   card edge, --tn-card-in inside the pane box: Tern aligns the Files pane, the status line and the
+   window edges to that edge, and the ring outside it is the gap between cards. */
 section.tn-pane::after {
 	content: "";
 	position: absolute;
-	top: 0; right: 0; bottom: 0; left: 0;
+	inset: var(--tn-card-in, 0px);
 	border: 2px solid var(--ansi8);
 	pointer-events: none;
 	z-index: 5;
@@ -285,12 +287,6 @@ section.tn-pane::after {
    uses two solid colors instead: pink on the top and left edges, cyan on the right and bottom. */
 section.tn-pane.on::after {
 	border-color: var(--accent) var(--live) var(--live) var(--accent);
-}
-
-/* Tiles with tabs on top: Tern starts the stage --tn-card-in above the top of #panel, under the tab
-   bar, so the bar covers the top edge of each top frame. The stage starts at most at #panel. */
-html.tabs-h:is(.lay-tiles, .dense-islands):not(.lay-float) .tn-stage {
-	top: max(0px, calc(var(--tn-inset) - var(--tn-card-in)));
 }
 
 /* Tern's own focus marker: the .tn-focus element, a --grad line with a fade on top of the focused

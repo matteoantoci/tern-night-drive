@@ -383,12 +383,13 @@ body > .pf.sheet,
 	color: var(--neon-ink);
 }
 
-/* Framed tiles: a 2px frame on every pane. Tern keeps a ring of --page between the frame and the
-   pane, so the frame sits on the dusk on both sides: at rest a light lavender (4:1 on the dusk). */
+/* Framed tiles: a 2px frame on every pane, at rest a light lavender (4:1 on the dusk). The frame
+   sits on the card edge, --tn-card-in inside the pane box: Tern aligns the Files pane, the status
+   line and the window edges to that edge, and the ring outside it is the gap between cards. */
 section.tn-pane::after {
 	content: "";
 	position: absolute;
-	top: 0; right: 0; bottom: 0; left: 0;
+	inset: var(--tn-card-in, 0px);
 	border: 2px solid var(--frame-rest);
 	pointer-events: none;
 	z-index: 5;
@@ -405,10 +406,6 @@ section.tn-pane::after {
    brightness, as in the dark theme: on the dusk pink has 4.3:1 and cyan 8.9:1. */
 section.tn-pane.on::after {
 	border-color: var(--neon-pink) var(--neon-cyan) var(--neon-cyan) var(--neon-pink);
-}
-
-html.tabs-h:is(.lay-tiles, .dense-islands):not(.lay-float) .tn-stage {
-	top: max(0px, calc(var(--tn-inset) - var(--tn-card-in)));
 }
 
 .tn-stage .tn-pane .tn-focus {
