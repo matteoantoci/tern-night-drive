@@ -173,6 +173,8 @@ tern-night-drive/
 │   ├── night-drive.css        # the theme
 │   └── night-drive-light.css  # the light theme
 ├── setup.sh               # links the theme and applies the window settings
+├── scripts/
+│   └── check-themes.sh    # fails when a theme's bare :root has no color-scheme
 ├── LICENSE                # MIT
 ├── assets/
 │   ├── screenshot.txt     # the screenshot scenario
