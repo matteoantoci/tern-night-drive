@@ -8,6 +8,7 @@
 set -eu
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
+"$repo/scripts/check-themes.sh"
 work="$(mktemp -d)"
 trap 'for s in "$work"/*/tern.sock; do tern ctl --control "$s" quit >/dev/null 2>&1 || true; done; rm -rf "$work"' EXIT
 

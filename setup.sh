@@ -4,6 +4,7 @@
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")" && pwd)"
+"$repo/scripts/check-themes.sh"
 tern_dir="$HOME/Library/Application Support/Tern"
 settings="$tern_dir/settings.json"
 
