@@ -76,15 +76,21 @@
 	--modal-fill: var(--card);
 	--ink: var(--t1);
 	/* The ink ladder: night purple, darkened. --t4 is the lowest: at least 4.5:1 on --tv-bg,
-	   --code-bg and --card, so dim text stays readable. The frame scope has its own ladder. */
-	--t1: #1a1426;
-	--t2: #3a3250;
-	--t3: #51486a;
-	--t4: #605879;
+	   --code-bg and --card, so dim text stays readable. The frame scope has its own ladder. The paper
+	   inks have --paper names, so that popovers in the frame can take them back. */
+	--paper-t1: #1a1426;
+	--paper-t2: #3a3250;
+	--paper-t3: #51486a;
+	--paper-t4: #605879;
+	--t1: var(--paper-t1);
+	--t2: var(--paper-t2);
+	--t3: var(--paper-t3);
+	--t4: var(--paper-t4);
 	/* --accent is the pink ink: Tern draws rings and focus marks with it, and also some labels
 	   (status widgets, counts, the current day), so it is a text color at 4.5:1. The cursor keeps the
 	   brighter stroke pink, and the tints below use the full neon. */
-	--accent: #c60083;
+	--paper-accent: #c60083;
+	--accent: var(--paper-accent);
 	--a1: var(--neon-pink);
 	--a2: var(--neon-cyan);
 	--grad-ink: var(--t1);
@@ -100,15 +106,19 @@
 	/* Chart series 4 in light appearance (Tern's internal channel, else the base theme's cyan). */
 	--tn-cyan-mark: var(--ansi14);
 	/* State colors carry text and icons, so they are dark inks of the dark theme's hues. */
-	--ok: #0c7445;
+	--paper-ok: #0c7445;
 	/* Red one step darker than the other inks: error badges put it on its own 10% and 14% tint. */
-	--bad: #b10000;
+	--paper-bad: #b10000;
 	/* Warn is a gold, the yellow of the ANSI table: an orange sits too close to the error red at this
 	   lightness (OKLab 0.08), so warnings and errors looked alike. The gold is 0.155 from the red. */
-	--warn: #875e00;
+	--paper-warn: #875e00;
 	/* Tern uses --live for text and icons (a working tab, the pending tone), so it is the cyan ink.
 	   The neon cyan itself only fills. */
-	--live: #036e6d;
+	--paper-live: #036e6d;
+	--ok: var(--paper-ok);
+	--bad: var(--paper-bad);
+	--warn: var(--paper-warn);
+	--live: var(--paper-live);
 	--ok-fill: #0c7445;
 	--bad-fill: #ce010e;
 	--live-fill: var(--live);
@@ -299,6 +309,30 @@
 	--warn: #fede5d;
 	--bad: #ff7f8a;
 	color: var(--frame-t1);
+}
+
+/* Popovers that open from the frame (the widget cards) have the paper face, but they inherit the
+   frame inks above: light ink on paper was 1.1:1. So the popover layer takes the paper inks again,
+   with the line steps that Tern derives from --t1 on the root. */
+:is(#tabbar, #widgetbar) .kit-popover-layer {
+	color-scheme: light;
+	--ink: var(--paper-t1);
+	--t1: var(--paper-t1);
+	--t2: var(--paper-t2);
+	--t3: var(--paper-t3);
+	--t4: var(--paper-t4);
+	--l1: rgb(from var(--paper-t1) r g b / 6%);
+	--l2: rgb(from var(--paper-t1) r g b / 9%);
+	--l3: rgb(from var(--paper-t1) r g b / 14%);
+	--l4: rgb(from var(--paper-t1) r g b / 22%);
+	--chip-bg: initial;
+	--accent: var(--paper-accent);
+	--accent-ink: var(--paper-t1);
+	--live: var(--paper-live);
+	--ok: var(--paper-ok);
+	--warn: var(--paper-warn);
+	--bad: var(--paper-bad);
+	color: var(--paper-t1);
 }
 
 #tabbar {
